@@ -14,7 +14,7 @@ Welcome to the PeakRDL-verilog wiki!
   * interrupts are generated for each bit and also an or-reduced version for the reg
   * need to understand the different interrupt sensitivities
     * level - interrupt stays high whilst register bit and enable is high
-    * posedge, negedge, bothedge - is this a single cycle pulse?
+    * posedge, negedge, bothedge - is this a single cycle pulse? it may just be how to detect "active" on input and sticky determines if the output is level or edge sensitive
 
 * Signals
 
