@@ -4,7 +4,6 @@ Welcome to the PeakRDL-verilog wiki!
 
 * Memories
 * External registers
-* Signals
 
 ## Property Support Status
 
@@ -70,7 +69,7 @@ Please update the property support table as follows:
 | memwidth            | mem                   | longint unsigned                 | none      |         | The memory entry bit width.                                                                                                                                                                                         |
 | msb0                | addrmap               | boolean                          | none      |         | Specifies register bit-fields in an address map are defined as ``0:N`` versus ``N:0``. This property affects all fields in an address map.                                                                          |
 | name                | ALL                   | string                           | doc       |   NA    | Specifies a more descriptive name                                                                                                                                                                                   |
-| next                | field                 | instance reference               | misc      |         | The next value of the field                                                                                                                                                                                         |
+| next                | field                 | instance reference               | misc      |    Y    | The next value of the field                                                                                                                                                                                         |
 | onread              | field                 | onreadtype                       | sw access |   Y     | Read side-effect.                                                                                                                                                                                                   |
 | onwrite             | field                 | onwritetype                      | sw access |   Y     | Write side-effect.                                                                                                                                                                                                  |
 | ored                | field                 | boolean                          | hw access |    Y    | Indicates an output signal shall be generated. Logical OR of all bits in field.                                                                                                                                     |
