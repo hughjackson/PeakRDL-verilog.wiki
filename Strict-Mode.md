@@ -7,4 +7,4 @@ when not defined the property has the following default values:
 True - when field is hw writeable, implements storage and is not sitcky
 False - in all other situations
 
-this means HW writeable fields will have an external port name <field>_we by default. This field will not be present for wires (HW=w, SW=r) or stickybit fields.
+this means HW writeable fields will have an external port name <field>_we by default. This field will not be present for wires (HW=w, SW=r) or interrupt fields.
