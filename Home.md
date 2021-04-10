@@ -4,18 +4,6 @@ Welcome to the PeakRDL-verilog wiki!
 
 * Memories
 * External registers
-* Interrupts
-  * this supports level interrupts with mask or enable
-  * need to understand what sticky is trying to achieve
-    * stickybit appears to be woset for HW: field = field | hw-data
-    * sticky seems to be we = not or(value) such that only the first non-zero write is latched): field = or(field) ? field : hw-data
-    * nonsticky (intr attribute) negates the other two - essentially value is a mirror of HW input: field = hw-data
-  * halt version is not supported but easy to add once interrupt support is completed
-  * interrupts are generated for each bit and also an or-reduced version for the reg
-  * need to understand the different interrupt sensitivities
-    * level - interrupt stays high whilst register bit and enable is high
-    * posedge, negedge, bothedge - is this a single cycle pulse? it may just be how to detect "active" on input and sticky determines if the output is level or edge sensitive
-
 * Signals
 
 ## Property Support Status
@@ -101,8 +89,8 @@ Please update the property support table as follows:
 | sharedextbus        | addrmap, regfile      | boolean                          | none      |         | Forces all external registers to share a common bus.                                                                                                                                                                |
 | signalwidth         | signal                | longint unsigned                 | none      |         | Width of the signal.                                                                                                                                                                                                |
 | singlepulse         | field                 | boolean                          | sw access |    Y    | The field asserts for one cycle when written 1 and then clears back to 0 on the next cycle. This creates a single-cycle pulse on the hardware interface.                                                            |
-| sticky              | field                 | boolean                          | interrupt |         | Defines the entire field as sticky; i.e., the value of the associated interrupt field shall be locked until cleared by software (write or clear on read).                                                           |
-| stickybit           | field                 | boolean                          | interrupt |         | Defines each bit in a field as sticky (the default); i.e., the value of each bit in the associated interrupt field shall be locked until the individual bits are cleared by software (write or clear on read).      |
+| sticky              | field                 | boolean                          | interrupt |    Y    | Defines the entire field as sticky; i.e., the value of the associated interrupt field shall be locked until cleared by software (write or clear on read).                                                           |
+| stickybit           | field                 | boolean                          | interrupt |    Y    | Defines each bit in a field as sticky (the default); i.e., the value of each bit in the associated interrupt field shall be locked until the individual bits are cleared by software (write or clear on read).      |
 | sw                  | field, mem            | accesstype                       | sw access |    Y    | Programmer's ability to read/write a field.                                                                                                                                                                       |
 | swacc               | field                 | boolean                          | sw access |    Y    | Indicates an output signal shall be generated. Assert when field is software accessed.                                                                                                                              |
 | swmod               | field                 | boolean                          | sw access |    Y    | Indicates an output signal shall be generated. Assert when field is modified by software (written or read with a set or clear side effect).                                                                         |
